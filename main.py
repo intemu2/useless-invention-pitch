@@ -47,6 +47,8 @@ def find_problems(text):
         problems.append("entry has leading or trailing whitespace")
     if "\n" in text or "\r" in text:
         problems.append("entry spans more than one line")
+    if any(ord(ch) < 32 and ch not in ("\t",) for ch in text):
+        problems.append("entry contains a control character")
     if len(text) > LIMIT_CHARS:
         problems.append(
             "entry is %d characters, over the %d limit"
